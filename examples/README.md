@@ -6,7 +6,7 @@ Two complete contracts for NFTs. They are examples and not packages: what a sale
 
 ## auction.go
 
-An auction with rising bids for one NFT. 1,210 bytes on AVM 14.
+An auction with rising bids for one NFT. 1,210 bytes on AVM 13 and 14.
 
 1. The seller creates the application with the lowest bid and the end, calls `Setup` with 0.274 Algos for the boxes, and hands over the NFT with `Start`.
 2. Anybody calls `Bid`. `Next` gives the lowest bid that counts, 5 percent above the last one, and the deposit of 0.0249 Algos that comes on top.
@@ -23,7 +23,7 @@ An auction with rising bids for one NFT. 1,210 bytes on AVM 14.
 
 ## royalty.go
 
-NFTs that pay their creator in every sale. 1,174 bytes on AVM 14.
+NFTs that pay their creator in every sale. 1,174 bytes on AVM 13 and 14.
 
 1. The owner creates the application with the royalty in parts of 10,000 and its receiver. Both are fixed for good.
 2. `Mint` makes an NFT, and `Deliver` hands it to an account that has opted in.

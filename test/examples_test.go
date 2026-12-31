@@ -246,9 +246,12 @@ func TestExampleSizes(t *testing.T) {
 	readme := string(must[[]byte](t)(os.ReadFile("../examples/README.md")))
 	for _, name := range []string{"auction.go", "royalty.go"} {
 		size := len(tealtest.BuildWith(t, "../examples/"+name, compiler.Options{AVM: 14}).Files["approval.bin"])
+		if other := len(tealtest.BuildWith(t, "../examples/"+name, compiler.Options{AVM: 13}).Files["approval.bin"]); other != size {
+			t.Errorf("%s has %d bytes on AVM 13 and %d on AVM 14", name, other, size)
+		}
 		_, text, _ := strings.Cut(readme, "\n## "+name+"\n")
 		text, _, _ = strings.Cut(text, "\n## ")
-		if want := fmt.Sprintf(" %d,%03d bytes on AVM 14.", size/1000, size%1000); !strings.Contains(text, want) {
+		if want := fmt.Sprintf(" %d,%03d bytes on AVM 13 and 14.", size/1000, size%1000); !strings.Contains(text, want) {
 			t.Errorf("the README does not say%s in the part about %s", want, name)
 		}
 	}
