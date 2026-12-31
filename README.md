@@ -78,7 +78,7 @@ tealgo build -avm 13 -o out treasury.go
 - `tealgo get` copies the package with its license into the directory `_tealgo` and writes the version and a digest to `tealgo.sum`. Commit both. A build needs no network and fails if a copy has changed. [All about it](https://tealgo.dev/docs/build/#packages-of-other-repositories).
 - Without a version you get the latest one. `tealgo.dev/x/ratelimit@v0.1.0` is a fixed one. All packages of this repository have the same version.
 - From a checkout: `tealgo get -from tealgo.dev/x=DIRECTORY tealgo.dev/x/ratelimit`. It reads the tags of the checkout, not files without a commit.
-- `go get tealgo.dev/x` fails, because tealgo.dev does not answer for these paths yet. `tealgo get` knows the repository.
+- `go get tealgo.dev/x` is only for the [Go helpers of exp](exp/README.md) and makes no copy for a contract. As long as you need a login for the repository, first run `export GOPRIVATE='tealgo.dev/*'`.
 - An example of this repository builds in your module as it is, once you have the packages that it imports.
 - The go command cannot build your contract. If your module has Go code too, [hide the contract from it](https://tealgo.dev/docs/language/#where-packages-are).
 

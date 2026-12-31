@@ -62,7 +62,7 @@ tealgo build -avm 14 -o out triangle.go
 
 Each of the seven packages stands alone. The go command can build none of them, nor your contract. If your module has Go code too, hide both [from it](https://tealgo.dev/docs/language/#where-packages-are).
 
-`go get` cannot fetch these paths, because tealgo.dev does not answer for them yet.
+`go get tealgo.dev/x` gets the Go helpers and makes no copy for a contract.
 
 ## Layout and tests
 

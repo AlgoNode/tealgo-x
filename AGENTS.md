@@ -16,7 +16,7 @@ Run `tealgo get tealgo.dev/x/<package>` in the module of the contract, then `imp
 
 - The build says "only packages below ... can be imported, and those that tealgo get has copied" if you forgot the first step.
 - Commit `_tealgo` and `tealgo.sum`. Never edit them. A changed copy fails the build. Change your contract instead.
-- Do not use `go get`. It cannot find these paths.
+- Do not use `go get` for a contract. It makes no copy in `_tealgo`, where the compiler looks.
 - A package checks no caller and moves no money. Your contract needs the checks of the sender, the payment and the amount, and the transfer itself.
 - Each package keeps boxes or global state under names of its own. Do not use its `Prefix`, and reserve the global state that its page names.
 - Test your contract on a node, not only the package.
